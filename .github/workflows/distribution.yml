@@ -1,0 +1,40 @@
+# The build the DuckDB community-extensions repository runs: vcpkg dependencies (GDAL, PROJ, JPEG, WebP) included,
+# on every platform raquet is published for. ci.yml builds without GDAL, so only this one covers read_raster().
+# Keep duckdb_version, ci_tools_version and exclude_archs in step with community-extensions' build.yml and
+# community-extensions/description.yml.
+name: Distribution
+
+on:
+  push:
+    branches: [ main, claude/duckdb-2.0.1 ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: distribution-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    uses: duckdb/extension-ci-tools/.github/workflows/_extension_distribution.yml@v2.0-cyanoptera
+    with:
+      extension_name: raquet
+      duckdb_version: v2.0.1
+      ci_tools_version: v2.0-cyanoptera
+      exclude_archs: "windows_amd64;windows_amd64_mingw;wasm_mvp;wasm_eh;wasm_threads"
+
+  # TEMPORARY, removed before merge: the published 0.3.0 commit against 2.0.1, to see why it was not rebuilt.
+  published-0-3-0:
+    uses: duckdb/extension-ci-tools/.github/workflows/_extension_distribution.yml@v2.0-cyanoptera
+    with:
+      extension_name: raquet
+      duckdb_version: v2.0.1
+      ci_tools_version: v2.0-cyanoptera
+      override_repository: CartoDB/duckdb-raquet
+      override_ref: 1d900cbb7e4c021e441c44ed49384a6955191633
+      artifact_postfix: "-published"
+      exclude_archs: "windows_amd64;windows_amd64_mingw;wasm_mvp;wasm_eh;wasm_threads"
