@@ -1,0 +1,30 @@
+# The build the DuckDB community-extensions repository runs: vcpkg dependencies (GDAL, PROJ, JPEG, WebP) included,
+# on every platform raquet is published for. ci.yml builds without GDAL, so only this one covers read_raster().
+# Keep duckdb_version, ci_tools_version and exclude_archs in step with community-extensions' build.yml and
+# community-extensions/description.yml.
+name: Distribution
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: distribution-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    uses: duckdb/extension-ci-tools/.github/workflows/_extension_distribution.yml@v2.0-cyanoptera
+    with:
+      extension_name: raquet
+      duckdb_version: v2.0.1
+      ci_tools_version: v2.0-cyanoptera
+      # Turns on the tests that call read_raster(); ci.yml has no GDAL and skips them.
+      test_config: '{"test_env_variables": {"RAQUET_TEST_GDAL": "1"}}'
+      exclude_archs: "windows_amd64;windows_amd64_mingw;wasm_mvp;wasm_eh;wasm_threads"
