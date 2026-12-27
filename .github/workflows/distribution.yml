@@ -6,7 +6,7 @@ name: Distribution
 
 on:
   push:
-    branches: [ main, claude/duckdb-2.0.1 ]
+    branches: [ main, claude/release-0.4.0 ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
@@ -25,16 +25,6 @@ jobs:
       extension_name: raquet
       duckdb_version: v2.0.1
       ci_tools_version: v2.0-cyanoptera
-      exclude_archs: "windows_amd64;windows_amd64_mingw;wasm_mvp;wasm_eh;wasm_threads"
-
-  # TEMPORARY, removed before merge: the published 0.3.0 commit against 2.0.1, to see why it was not rebuilt.
-  published-0-3-0:
-    uses: duckdb/extension-ci-tools/.github/workflows/_extension_distribution.yml@v2.0-cyanoptera
-    with:
-      extension_name: raquet
-      duckdb_version: v2.0.1
-      ci_tools_version: v2.0-cyanoptera
-      override_repository: CartoDB/duckdb-raquet
-      override_ref: 1d900cbb7e4c021e441c44ed49384a6955191633
-      artifact_postfix: "-published"
+      # Turns on the tests that call read_raster(); ci.yml has no GDAL and skips them.
+      test_config: '{"test_env_variables": {"RAQUET_TEST_GDAL": "1"}}'
       exclude_archs: "windows_amd64;windows_amd64_mingw;wasm_mvp;wasm_eh;wasm_threads"
