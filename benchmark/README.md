@@ -14,7 +14,7 @@ Performance comparison between DuckDB raquet extension (C++) and BigQuery raquet
 | System | Configuration |
 |--------|---------------|
 | **DuckDB** | Apple M3 Max, macOS 15.2, DuckDB v1.5.0-dev6345, local C++ extension |
-| **BigQuery** | Cloud, JavaScript UDFs, `cartobq.raquet` dataset |
+| **BigQuery** | Cloud, JavaScript UDFs, `carto-public-resources.raquet` dataset |
 
 ## Results Summary
 
@@ -120,7 +120,7 @@ GEN=ninja make release
 
 ```bash
 # Ensure UDFs are deployed
-bq ls --routines cartobq:raquet
+bq ls --routines carto-public-resources:raquet
 
 # Run benchmark
 ./benchmark/run_bigquery_benchmark.sh

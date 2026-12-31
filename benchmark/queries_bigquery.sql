@@ -1,6 +1,6 @@
 -- BigQuery Raquet Benchmark Queries
 -- Prerequisites:
---   1. Load TCI.parquet to BigQuery: bq load --source_format=PARQUET project:dataset.tci gs://sdsc_demo25/TCI.parquet
+--   1. Load TCI.parquet to BigQuery: bq load --source_format=PARQUET project:dataset.tci gs://carto-public-resources-raquet-data/TCI.parquet
 --   2. Deploy raquet UDFs from bigquery-raquet project
 --
 -- Run with: bq query --use_legacy_sql=false < benchmark/queries_bigquery.sql

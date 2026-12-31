@@ -107,7 +107,7 @@ SELECT
     ST_RasterValue(block, band_1, ST_Point(33.5, 16.85), metadata) AS red,
     ST_RasterValue(block, band_2, ST_Point(33.5, 16.85), metadata) AS green,
     ST_RasterValue(block, band_3, ST_Point(33.5, 16.85), metadata) AS blue
-FROM read_raquet_at('https://storage.googleapis.com/sdsc_demo25/TCI.parquet', 33.5, 16.85);
+FROM read_raquet_at('https://storage.googleapis.com/carto-public-resources-raquet-data/TCI.parquet', 33.5, 16.85);
 ```
 
 ## Function Reference
