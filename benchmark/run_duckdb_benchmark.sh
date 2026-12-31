@@ -28,7 +28,7 @@ echo "DuckDB: $DUCKDB"
 echo ""
 
 # Test data URLs
-TCI_URL="https://storage.googleapis.com/sdsc_demo25/TCI.parquet"
+TCI_URL="https://storage.googleapis.com/carto-public-resources-raquet-data/TCI.parquet"
 
 # TCI.parquet covers: 30.9-36.6°E, 13.9-19.3°N (Sudan/Eritrea region)
 # Use coordinates within this area

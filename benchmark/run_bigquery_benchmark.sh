@@ -5,7 +5,7 @@
 # Prerequisites:
 #   1. gcloud CLI authenticated
 #   2. TCI.parquet loaded to BigQuery:
-#      bq load --source_format=PARQUET project:dataset.tci gs://sdsc_demo25/TCI.parquet
+#      bq load --source_format=PARQUET project:dataset.tci gs://carto-public-resources-raquet-data/TCI.parquet
 #   3. Raquet UDFs deployed from bigquery-raquet project
 
 set -e
@@ -18,7 +18,7 @@ TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 mkdir -p "$RESULTS_DIR"
 
 # Configuration
-PROJECT="cartobq"
+PROJECT="${BQ_PROJECT:-carto-public-resources}"
 DATASET="raquet"
 TABLE="tci"
 

@@ -21,7 +21,7 @@ SELECT
     ST_RasterValue(block, band_1, ST_Point(33.5, 16.85), metadata) as red,
     ST_RasterValue(block, band_2, ST_Point(33.5, 16.85), metadata) as green,
     ST_RasterValue(block, band_3, ST_Point(33.5, 16.85), metadata) as blue
-FROM read_raquet_at('https://storage.googleapis.com/sdsc_demo25/TCI.parquet', 33.5, 16.85);
+FROM read_raquet_at('https://storage.googleapis.com/carto-public-resources-raquet-data/TCI.parquet', 33.5, 16.85);
 
 -- ============================================================================
 -- Q2: Tile Statistics - Compute stats for a single tile
@@ -32,7 +32,7 @@ SELECT '=== Q2: Tile Statistics (ST_RasterSummaryStats) ===' as benchmark;
 SELECT
     block,
     ST_RasterSummaryStats(band_1, metadata) as stats
-FROM read_raquet('https://storage.googleapis.com/sdsc_demo25/TCI.parquet')
+FROM read_raquet('https://storage.googleapis.com/carto-public-resources-raquet-data/TCI.parquet')
 LIMIT 1;
 
 -- ============================================================================
@@ -46,7 +46,7 @@ SELECT
     sum((ST_RasterSummaryStats(band_1, metadata)).count) as total_pixels,
     avg((ST_RasterSummaryStats(band_1, metadata)).mean) as avg_mean
 FROM read_raquet(
-    'https://storage.googleapis.com/sdsc_demo25/TCI.parquet',
+    'https://storage.googleapis.com/carto-public-resources-raquet-data/TCI.parquet',
     'POLYGON((33.4 16.8, 33.6 16.8, 33.6 16.9, 33.4 16.9, 33.4 16.8))'::GEOMETRY
 );
 
@@ -59,7 +59,7 @@ SELECT '=== Q4: Resolution distribution ===' as benchmark;
 SELECT
     quadbin_resolution(block) as resolution,
     count(*) as tile_count
-FROM read_raquet('https://storage.googleapis.com/sdsc_demo25/TCI.parquet')
+FROM read_raquet('https://storage.googleapis.com/carto-public-resources-raquet-data/TCI.parquet')
 GROUP BY quadbin_resolution(block)
 ORDER BY resolution;
 
@@ -71,7 +71,7 @@ SELECT '=== Q5: Spatial filter ===' as benchmark;
 
 SELECT count(*) as tiles_in_area
 FROM read_raquet(
-    'https://storage.googleapis.com/sdsc_demo25/TCI.parquet',
+    'https://storage.googleapis.com/carto-public-resources-raquet-data/TCI.parquet',
     'POLYGON((33.0 16.5, 34.0 16.5, 34.0 17.0, 33.0 17.0, 33.0 16.5))'::GEOMETRY
 );
 
@@ -86,6 +86,6 @@ SELECT
     count(DISTINCT quadbin_resolution(block)) as resolution_levels,
     min(quadbin_resolution(block)) as min_resolution,
     max(quadbin_resolution(block)) as max_resolution
-FROM read_raquet('https://storage.googleapis.com/sdsc_demo25/TCI.parquet');
+FROM read_raquet('https://storage.googleapis.com/carto-public-resources-raquet-data/TCI.parquet');
 
 SELECT '=== Benchmark Complete ===' as status;
