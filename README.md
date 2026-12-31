@@ -715,8 +715,6 @@ See [docs/PERFORMANCE_COMPARISON.md](docs/PERFORMANCE_COMPARISON.md) for full be
 | File | Description | Size |
 |------|-------------|------|
 | [TCI.parquet](https://storage.googleapis.com/sdsc_demo25/TCI.parquet) | Sentinel-2 True Color (3 bands, uint8) | 261 MB |
-| [riyadh.parquet](https://storage.googleapis.com/bq_ee_exports/raquet-test/riyadh.parquet) | Satellite imagery (3 bands, uint16) | 809 MB |
-| [naip_test.parquet](https://storage.googleapis.com/bq_ee_exports/raquet-test/naip_test.parquet) | NAIP aerial imagery (3 bands, uint8) | 380 MB |
 
 ## Dependencies
 
